@@ -7,7 +7,7 @@
 [![CI](https://github.com/SMC17/carreir/actions/workflows/ci.yml/badge.svg)](https://github.com/SMC17/carreir/actions)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL_3.0-blue.svg)](LICENSE)
 [![Zig: 0.16](https://img.shields.io/badge/Zig-0.16-orange.svg)](https://ziglang.org/)
-[![Tests: 54/54](https://img.shields.io/badge/tests-54%2F54-success.svg)](#tests)
+[![Tests: 55/55](https://img.shields.io/badge/tests-55%2F55-success.svg)](#tests)
 [![Formal](https://img.shields.io/badge/TLA%2B-model--checked-purple.svg)](#)
 
 A Zig physical-intelligence substrate for HVAC and cold-chain research.
@@ -25,7 +25,7 @@ saturation tables, and tamper-evident cold-chain logging.
 
 - `psychrometric/` — ASHRAE 2021 Ch.1 moist-air primitives (22 unit tests)
 - `refrigerant/` — NIST-published saturation P-T for R-134a / R-410A / R-32 / R-1234yf / R-744 (21 unit tests)
-- `coldchain/` — HMAC-SHA256 append-only reefer log with TLA+ formal spec model-checked in CI (10 unit tests + 200-500 trial property tests)
+- `coldchain/` — HMAC-SHA256 append-only reefer log with TLA+ formal spec model-checked in CI (11 unit tests incl. a golden vector + 200-500 trial property tests)
 - `chiller/` — comptime safety invariants for vapor-compression cycles (1 unit test)
 
 ## What does NOT ship yet
@@ -63,9 +63,9 @@ Three composable hulls under `src/`:
 | `coldchain/` | HMAC-SHA256 append-only reefer log with tamper detection + replay | TLA+ formal spec (`src/coldchain/Coldchain.tla`) model-checked in CI | `audit-logged` + `unit-tested` (10 cases) + `model-checked` |
 | `chiller/` | Comptime safety invariants for vapor-compression chiller cycles (surge + slugging) | First-principles thermodynamics | `unit-tested` (1 case) |
 
-current_test_count: 54
+current_test_count: 55
 
-**Tests: 54/54 pass on Zig 0.16 / Linux x86_64** (`zig build test --summary all`).
+**Tests: 55/55 pass on Zig 0.16 / Linux x86_64** (`zig build test --summary all`).
 A drift-check workflow fails CI if the declared count and the actual count diverge.
 
 A TLA+ formal specification of the cold-chain log
@@ -95,7 +95,7 @@ spec. Three invariants are pinned: `WriterLogIsAlwaysValid`,
 Requires Zig 0.16.0.
 
 ```sh
-zig build test --summary all   # 54/54 pass
+zig build test --summary all   # 55/55 pass
 
 # CLI examples:
 zig build run -- psychro 30 20                       # moist-air state for T_db=30°C, T_wb=20°C

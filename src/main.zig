@@ -48,8 +48,15 @@ pub fn main(init: std.process.Init) !void {
         try printUsage(out);
     } else {
         try printUsage(err);
-        std.process.exit(2);
+        die(err, 2);
     }
+}
+
+// std.process.exit skips deferred flushes; every error exit goes through here so the
+// message written to `err` is not lost.
+fn die(err: *std.Io.Writer, code: u8) noreturn {
+    err.flush() catch {};
+    std.process.exit(code);
 }
 
 fn printUsage(w: *std.Io.Writer) !void {
@@ -68,8 +75,11 @@ fn printUsage(w: *std.Io.Writer) !void {
         \\  refrigerant <name> P=<kPa>
         \\      Saturation temperature (Celsius) for the given pressure.
         \\
-        \\  coldchain replay <path>
+        \\  coldchain replay <path> [--key-file <path>]
         \\      Verify the HMAC chain on an append-only reefer log.
+        \\      The key file holds the raw key bytes or 64 hex characters.
+        \\      Without --key-file the all-zero DEMO key is used and a warning
+        \\      is printed; an all-zero key in a key file is refused.
         \\
         \\Examples:
         \\  carreir psychro 30 20
@@ -82,7 +92,7 @@ fn printUsage(w: *std.Io.Writer) !void {
 fn runPsychro(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]const u8) !void {
     if (args.len < 4) {
         try printUsage(err);
-        std.process.exit(2);
+        die(err, 2);
     }
     const t_db = try std.fmt.parseFloat(f64, args[2]);
     const t_wb = try std.fmt.parseFloat(f64, args[3]);
@@ -108,14 +118,14 @@ fn runPsychro(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]const 
 fn runRefrigerant(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]const u8) !void {
     if (args.len < 4) {
         try printUsage(err);
-        std.process.exit(2);
+        die(err, 2);
     }
     const name = args[2];
     const fluid = refrigerant.byName(name) orelse {
         try err.writeAll("unknown refrigerant: ");
         try err.writeAll(name);
         try err.writeAll("\nsupported: R-134a R-410A R-32 R-1234yf R-744\n");
-        std.process.exit(2);
+        die(err, 2);
     };
 
     const spec = args[3];
@@ -129,27 +139,52 @@ fn runRefrigerant(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]co
         try out.print("{s} P={d:.3} kPa  =>  T_sat = {d:.3} C\n", .{ name, p, t });
     } else {
         try printUsage(err);
-        std.process.exit(2);
+        die(err, 2);
     }
 }
 
 fn runColdchain(io: std.Io, arena: std.mem.Allocator, out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]const u8) !void {
     if (args.len < 4 or !std.mem.eql(u8, args[2], "replay")) {
         try printUsage(err);
-        std.process.exit(2);
+        die(err, 2);
     }
     const path = args[3];
 
-    // Demo key — real deployments load from secure storage. Zero key is fine
-    // for verifying logs signed with zero key (e.g. the example produced by
-    // examples/coldchain_log_sample.zig).
-    const key = [_]u8{0} ** 32;
+    var key: []const u8 = &([_]u8{0} ** 32);
+    if (args.len == 6 and std.mem.eql(u8, args[4], "--key-file")) {
+        key = loadKey(io, arena, args[5]) catch |e| {
+            try err.print("key file rejected: {s}\n", .{@errorName(e)});
+            die(err, 2);
+        };
+    } else if (args.len != 4) {
+        try printUsage(err);
+        die(err, 2);
+    } else {
+        try err.writeAll("warning: verifying with the all-zero DEMO key; pass --key-file for real logs\n");
+    }
 
     var verified: usize = 0;
-    coldchain.replayFile(io, arena, path, &key, &verified) catch |e| {
+    coldchain.replayFile(io, arena, path, key, &verified) catch |e| {
         try err.print("replay FAILED: {s}\n", .{@errorName(e)});
-        std.process.exit(1);
+        die(err, 1);
     };
 
     try out.print("replay OK: {d} entries verified\n", .{verified});
+}
+
+/// Read a key file: 64 hex characters (optionally newline-terminated) or raw bytes.
+/// Refuses empty and all-zero keys, so a demo key can never pass as a real one.
+fn loadKey(io: std.Io, arena: std.mem.Allocator, path: []const u8) ![]const u8 {
+    const raw = try std.Io.Dir.cwd().readFileAlloc(io, path, arena, .limited(4096));
+    const trimmed = std.mem.trim(u8, raw, " \r\n\t");
+    var key: []const u8 = raw;
+    if (trimmed.len == 64) {
+        const buf = try arena.alloc(u8, 32);
+        if (std.fmt.hexToBytes(buf, trimmed)) |k| key = k else |_| {}
+    }
+    if (key.len == 0) return error.EmptyKey;
+    for (key) |b| {
+        if (b != 0) return key;
+    }
+    return error.ZeroKey;
 }

@@ -1,0 +1,915 @@
+{
+  "R-404A": {
+    "source_url": "https://www.freon.com/en/-/media/files/freon/freon-404a--thermodynamic-properties-si.pdf",
+    "source_name": "Chemours, Freon 404A (R-404A) Thermodynamic Properties (SI Units), saturation table (Pf=bubble, Pg=dew, kPa abs)",
+    "second_source_url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/forane-404a-thermodynamic-properties-si.pdf",
+    "kind": "blend",
+    "gwp_ar4": 3922,
+    "gwp_ar5": 3943,
+    "gwp_epa_aim": 3922,
+    "safety_class": "A1",
+    "application": "Low- and medium-temperature commercial refrigeration (supermarket cases, walk-ins, ice machines, transport); R-502 replacement; high GWP, being phased down",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 209.5,
+        "dew_kpa_abs": 204.1,
+        "orig": "-30 degC: liquid (bubble) 209.5 kPa abs, vapor (dew) 204.1 kPa abs"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 308.7,
+        "dew_kpa_abs": 301.8,
+        "orig": "-20 degC: liquid (bubble) 308.7 kPa abs, vapor (dew) 301.8 kPa abs"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 440.4,
+        "dew_kpa_abs": 432.1,
+        "orig": "-10 degC: liquid (bubble) 440.4 kPa abs, vapor (dew) 432.1 kPa abs"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 611.1,
+        "dew_kpa_abs": 601.3,
+        "orig": "0 degC: liquid (bubble) 611.1 kPa abs, vapor (dew) 601.3 kPa abs"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 827.8,
+        "dew_kpa_abs": 816.5,
+        "orig": "10 degC: liquid (bubble) 827.8 kPa abs, vapor (dew) 816.5 kPa abs"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 1097.7,
+        "dew_kpa_abs": 1085.1,
+        "orig": "20 degC: liquid (bubble) 1097.7 kPa abs, vapor (dew) 1085.1 kPa abs"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1428.7,
+        "dew_kpa_abs": 1415.0,
+        "orig": "30 degC: liquid (bubble) 1428.7 kPa abs, vapor (dew) 1415.0 kPa abs"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1829.2,
+        "dew_kpa_abs": 1814.8,
+        "orig": "40 degC: liquid (bubble) 1829.2 kPa abs, vapor (dew) 1814.8 kPa abs"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 2308.2,
+        "dew_kpa_abs": 2294.0,
+        "orig": "50 degC: liquid (bubble) 2308.2 kPa abs, vapor (dew) 2294.0 kPa abs"
+      }
+    ],
+    "refrigerant": "R-404A",
+    "second_source_points": {
+      "url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/forane-404a-thermodynamic-properties-si.pdf",
+      "label": "Arkema Forane 404A Thermodynamic Properties (Saturation) - SI, REFPROP 9.0",
+      "points": [
+        {
+          "t_c": -30,
+          "bubble_kpa_abs": 207.8,
+          "dew_kpa_abs": 202.2
+        },
+        {
+          "t_c": -20,
+          "bubble_kpa_abs": 307.1,
+          "dew_kpa_abs": 300.2
+        },
+        {
+          "t_c": -10,
+          "bubble_kpa_abs": 439.1,
+          "dew_kpa_abs": 430.8
+        },
+        {
+          "t_c": 0,
+          "bubble_kpa_abs": 610.2,
+          "dew_kpa_abs": 600.3
+        },
+        {
+          "t_c": 10,
+          "bubble_kpa_abs": 827.1,
+          "dew_kpa_abs": 815.8
+        },
+        {
+          "t_c": 20,
+          "bubble_kpa_abs": 1097.2,
+          "dew_kpa_abs": 1084.4
+        },
+        {
+          "t_c": 30,
+          "bubble_kpa_abs": 1428.3,
+          "dew_kpa_abs": 1414.4
+        },
+        {
+          "t_c": 40,
+          "bubble_kpa_abs": 1829.4,
+          "dew_kpa_abs": 1814.6
+        },
+        {
+          "t_c": 50,
+          "bubble_kpa_abs": 2310.6,
+          "dew_kpa_abs": 2295.7
+        }
+      ]
+    },
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-448A": {
+    "source_url": "https://forane.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/Forane%20Ref%20PT%20Regular%20Chart%20EN",
+    "source_name": "Arkema, Forane Refrigerants Pressure Temperature Chart (PPC/SDC 05-2025, data from NIST REFPROP 10), R-448A Liquid/Vapor Pressure columns, psig vs degF (5 degF steps)",
+    "second_source_url": "https://meiersupply.com/customer/docs/skudocs/Document_Links/Vendors/Chemours/R-448A/R-448APTCHART.pdf",
+    "kind": "blend",
+    "gwp_ar4": 1386,
+    "gwp_ar5": 1273,
+    "gwp_epa_aim": 1386,
+    "safety_class": "A1",
+    "application": "Low- and medium-temperature commercial refrigeration (supermarkets, condensing units, stand-alone); R-404A/R-507A/R-22/R-407-series retrofit and new",
+    "points": [
+      {
+        "t_c": -28.89,
+        "t_target_c": -30,
+        "bubble_kpa_abs": 218.5,
+        "dew_kpa_abs": 168.9,
+        "orig": "-20 degF (chart prints -28.9 degC): liquid 17.0 psig, vapor 9.8 psig"
+      },
+      {
+        "t_c": -20.56,
+        "t_target_c": -20,
+        "bubble_kpa_abs": 304.0,
+        "dew_kpa_abs": 240.6,
+        "orig": "-5 degF (chart prints -20.6 degC): liquid 29.4 psig, vapor 20.2 psig"
+      },
+      {
+        "t_c": -9.44,
+        "t_target_c": -10,
+        "bubble_kpa_abs": 454.3,
+        "dew_kpa_abs": 369.5,
+        "orig": "15 degF (chart prints -9.4 degC): liquid 51.2 psig, vapor 38.9 psig"
+      },
+      {
+        "t_c": -1.11,
+        "t_target_c": 0,
+        "bubble_kpa_abs": 599.8,
+        "dew_kpa_abs": 496.4,
+        "orig": "30 degF (chart prints -1.1 degC): liquid 72.3 psig, vapor 57.3 psig"
+      },
+      {
+        "t_c": 10.0,
+        "t_target_c": 10,
+        "bubble_kpa_abs": 846.0,
+        "dew_kpa_abs": 715.0,
+        "orig": "50 degF (chart prints 10.0 degC): liquid 108.0 psig, vapor 89.0 psig"
+      },
+      {
+        "t_c": 21.11,
+        "t_target_c": 20,
+        "bubble_kpa_abs": 1159.7,
+        "dew_kpa_abs": 999.7,
+        "orig": "70 degF (chart prints 21.1 degC): liquid 153.5 psig, vapor 130.3 psig"
+      },
+      {
+        "t_c": 29.44,
+        "t_target_c": 30,
+        "bubble_kpa_abs": 1446.5,
+        "dew_kpa_abs": 1264.5,
+        "orig": "85 degF (chart prints 29.4 degC): liquid 195.1 psig, vapor 168.7 psig"
+      },
+      {
+        "t_c": 40.56,
+        "t_target_c": 40,
+        "bubble_kpa_abs": 1905.7,
+        "dew_kpa_abs": 1696.1,
+        "orig": "105 degF (chart prints 40.6 degC): liquid 261.7 psig, vapor 231.3 psig"
+      },
+      {
+        "t_c": 48.89,
+        "t_target_c": 50,
+        "bubble_kpa_abs": 2313.9,
+        "dew_kpa_abs": 2087.7,
+        "orig": "120 degF (chart prints 48.9 degC): liquid 320.9 psig, vapor 288.1 psig"
+      }
+    ],
+    "refrigerant": "R-448A",
+    "conversion": "kPa abs = (psig + 14.696) x 6.894757; degC = (degF - 32) x 5/9",
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-449A": {
+    "source_url": "https://opteon.com/es/-/media/files/opteon/opteon-xp40-thermo-properties-si.pdf",
+    "source_name": "Chemours, Thermodynamic Properties of Opteon XP40 (R-449A), SI Units (REFPROP 10), saturation table",
+    "second_source_url": "https://forane.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/Forane%20Ref%20PT%20Regular%20Chart%20EN",
+    "kind": "blend",
+    "gwp_ar4": 1396,
+    "gwp_ar5": 1282,
+    "gwp_epa_aim": 1396,
+    "safety_class": "A1",
+    "application": "Low- and medium-temperature commercial refrigeration (supermarket racks, condensing units, cold storage); R-404A/R-507A/R-22 retrofit and new equipment",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 204.998,
+        "dew_kpa_abs": 161.236,
+        "orig": "-30 degC: liquid (bubble) 204.998 kPa abs, vapor (dew) 161.236 kPa abs"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 304.828,
+        "dew_kpa_abs": 245.837,
+        "orig": "-20 degC: liquid (bubble) 304.828 kPa abs, vapor (dew) 245.837 kPa abs"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 438.248,
+        "dew_kpa_abs": 361.307,
+        "orig": "-10 degC: liquid (bubble) 438.248 kPa abs, vapor (dew) 361.307 kPa abs"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 611.859,
+        "dew_kpa_abs": 514.438,
+        "orig": "0 degC: liquid (bubble) 611.859 kPa abs, vapor (dew) 514.438 kPa abs"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 832.654,
+        "dew_kpa_abs": 712.638,
+        "orig": "10 degC: liquid (bubble) 832.654 kPa abs, vapor (dew) 712.638 kPa abs"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 1107.994,
+        "dew_kpa_abs": 963.992,
+        "orig": "20 degC: liquid (bubble) 1107.994 kPa abs, vapor (dew) 963.992 kPa abs"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1445.608,
+        "dew_kpa_abs": 1277.391,
+        "orig": "30 degC: liquid (bubble) 1445.608 kPa abs, vapor (dew) 1277.391 kPa abs"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1853.637,
+        "dew_kpa_abs": 1662.816,
+        "orig": "40 degC: liquid (bubble) 1853.637 kPa abs, vapor (dew) 1662.816 kPa abs"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 2340.742,
+        "dew_kpa_abs": 2131.891,
+        "orig": "50 degC: liquid (bubble) 2340.742 kPa abs, vapor (dew) 2131.891 kPa abs"
+      }
+    ],
+    "refrigerant": "R-449A",
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-454B": {
+    "source_url": "https://www.opteon.com/en/-/media/files/opteon/opteon-xl41-thermo-properties-si-031522.pdf",
+    "source_name": "Chemours, Thermodynamic Properties of Opteon XL41 (R-454B), SI Units (REFPROP 10), saturation table",
+    "second_source_url": "https://forane.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/Forane%20Ref%20PT%20Regular%20Chart%20EN",
+    "kind": "blend",
+    "gwp_ar4": 465,
+    "gwp_ar5": 467,
+    "gwp_epa_aim": 465,
+    "safety_class": "A2L",
+    "application": "New residential and light-commercial AC and heat pumps (splits, packaged, PTAC), DX and chillers; main R-410A replacement in the US from 2025",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 257.0,
+        "dew_kpa_abs": 245.375,
+        "orig": "-30 degC: liquid (bubble) 257.0 kPa abs, vapor (dew) 245.375 kPa abs"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 380.67,
+        "dew_kpa_abs": 364.084,
+        "orig": "-20 degC: liquid (bubble) 380.67 kPa abs, vapor (dew) 364.084 kPa abs"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 545.595,
+        "dew_kpa_abs": 522.731,
+        "orig": "-10 degC: liquid (bubble) 545.595 kPa abs, vapor (dew) 522.731 kPa abs"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 759.934,
+        "dew_kpa_abs": 729.414,
+        "orig": "0 degC: liquid (bubble) 759.934 kPa abs, vapor (dew) 729.414 kPa abs"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 1032.427,
+        "dew_kpa_abs": 992.928,
+        "orig": "10 degC: liquid (bubble) 1032.427 kPa abs, vapor (dew) 992.928 kPa abs"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 1372.411,
+        "dew_kpa_abs": 1322.842,
+        "orig": "20 degC: liquid (bubble) 1372.411 kPa abs, vapor (dew) 1322.842 kPa abs"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1789.899,
+        "dew_kpa_abs": 1729.67,
+        "orig": "30 degC: liquid (bubble) 1789.899 kPa abs, vapor (dew) 1729.67 kPa abs"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 2295.756,
+        "dew_kpa_abs": 2225.214,
+        "orig": "40 degC: liquid (bubble) 2295.756 kPa abs, vapor (dew) 2225.214 kPa abs"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 2902.032,
+        "dew_kpa_abs": 2823.203,
+        "orig": "50 degC: liquid (bubble) 2902.032 kPa abs, vapor (dew) 2823.203 kPa abs"
+      }
+    ],
+    "refrigerant": "R-454B",
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-454C": {
+    "source_url": "https://cdnc.heyzine.com/flip-book/pdf/8738393bf7683a833826e496a7caecaf4d8e3bd6.pdf",
+    "source_name": "Gas Servei (refrigerant distributor/packager, Spain), Technical Data Sheet R-454C 2025 (Refprop v10.0), P/T table bubble/dew in bar abs. NOT a producer document - see notes.",
+    "second_source_url": "https://prod-edam.solstice.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/6580505-ras-chr-solstice-454c-ltr-en.pdf",
+    "kind": "blend",
+    "gwp_ar4": 148,
+    "gwp_ar5": 146,
+    "gwp_epa_aim": 146,
+    "safety_class": "A2L",
+    "application": "New low- and medium-temperature commercial/industrial refrigeration (condensing units, walk-ins, self-contained, cold storage) and heat pumps; <150 GWP R-404A/R-22 alternative",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 200.0,
+        "dew_kpa_abs": 143.9,
+        "orig": "-30 degC: bubble 2,00 bar abs, dew 1,439 bar abs"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 295.0,
+        "dew_kpa_abs": 218.3,
+        "orig": "-20 degC: bubble 2,95 bar abs, dew 2,183 bar abs"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 421.0,
+        "dew_kpa_abs": 319.6,
+        "orig": "-10 degC: bubble 4,21 bar abs, dew 3,196 bar abs"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 584.0,
+        "dew_kpa_abs": 453.7,
+        "orig": "0 degC: bubble 5,84 bar abs, dew 4,537 bar abs"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 789.0,
+        "dew_kpa_abs": 627.1,
+        "orig": "10 degC: bubble 7,89 bar abs, dew 6,271 bar abs"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 1043.0,
+        "dew_kpa_abs": 847.1,
+        "orig": "20 degC: bubble 10,43 bar abs, dew 8,471 bar abs"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1353.0,
+        "dew_kpa_abs": 1121.0,
+        "orig": "30 degC: bubble 13,53 bar abs, dew 11,210 bar abs"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1724.0,
+        "dew_kpa_abs": 1459.0,
+        "orig": "40 degC: bubble 17,24 bar abs, dew 14,590 bar abs"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 2164.0,
+        "dew_kpa_abs": 1870.0,
+        "orig": "50 degC: bubble 21,64 bar abs, dew 18,700 bar abs"
+      }
+    ],
+    "refrigerant": "R-454C",
+    "producer_chart_rows": {
+      "url": "https://prod-edam.solstice.com/content/dam/honeywell-edam/pmt/oneam/en-us/refrigerants/documents/6580505-ras-chr-solstice-454c-ltr-en.pdf",
+      "note": "Solstice Advanced Materials (Honeywell spin-off) Solstice 454C P-T chart, doc 6580505, 06/26. Pressure-indexed (psig -> degF). Column labelled 'VAPOR TEMP' is the LOWER temperature and 'BUBBLE TEMP' the higher at every row, which is physically reversed (bubble T < dew T at fixed P for a zeotrope); rows below are re-labelled physically. Chart also contains typos '-500' (0 psig) and '650' (130 psig).",
+      "bubble_rows": [
+        {
+          "psig": 5,
+          "t_f": -38.5,
+          "t_c": -39.17,
+          "kpa_abs": 135.8
+        },
+        {
+          "psig": 15,
+          "t_f": -21.0,
+          "t_c": -29.44,
+          "kpa_abs": 204.7
+        },
+        {
+          "psig": 28,
+          "t_f": -4.2,
+          "t_c": -20.11,
+          "kpa_abs": 294.4
+        },
+        {
+          "psig": 46,
+          "t_f": 13.7,
+          "t_c": -10.17,
+          "kpa_abs": 418.5
+        },
+        {
+          "psig": 70,
+          "t_f": 32.0,
+          "t_c": 0.0,
+          "kpa_abs": 584.0
+        },
+        {
+          "psig": 100,
+          "t_f": 50.1,
+          "t_c": 10.06,
+          "kpa_abs": 790.8
+        },
+        {
+          "psig": 135,
+          "t_f": 67.3,
+          "t_c": 19.61,
+          "kpa_abs": 1032.1
+        },
+        {
+          "psig": 180,
+          "t_f": 85.5,
+          "t_c": 29.72,
+          "kpa_abs": 1342.4
+        },
+        {
+          "psig": 240,
+          "t_f": 105.4,
+          "t_c": 40.78,
+          "kpa_abs": 1756.1
+        },
+        {
+          "psig": 300,
+          "t_f": 122.2,
+          "t_c": 50.11,
+          "kpa_abs": 2169.8
+        }
+      ],
+      "dew_rows": [
+        {
+          "psig": 5,
+          "t_f": -24.4,
+          "t_c": -31.33,
+          "kpa_abs": 135.8
+        },
+        {
+          "psig": 15,
+          "t_f": -6.9,
+          "t_c": -21.61,
+          "kpa_abs": 204.7
+        },
+        {
+          "psig": 32,
+          "t_f": 14.4,
+          "t_c": -9.78,
+          "kpa_abs": 322.0
+        },
+        {
+          "psig": 50,
+          "t_f": 31.1,
+          "t_c": -0.5,
+          "kpa_abs": 446.1
+        },
+        {
+          "psig": 80,
+          "t_f": 52.3,
+          "t_c": 11.28,
+          "kpa_abs": 652.9
+        },
+        {
+          "psig": 110,
+          "t_f": 68.9,
+          "t_c": 20.5,
+          "kpa_abs": 859.7
+        },
+        {
+          "psig": 150,
+          "t_f": 86.8,
+          "t_c": 30.44,
+          "kpa_abs": 1135.5
+        },
+        {
+          "psig": 195,
+          "t_f": 103.4,
+          "t_c": 39.67,
+          "kpa_abs": 1445.8
+        },
+        {
+          "psig": 260,
+          "t_f": 122.9,
+          "t_c": 50.5,
+          "kpa_abs": 1894.0
+        }
+      ]
+    },
+    "conversion": "kPa = bar x 100",
+    "gwp_sources": {
+      "ar4_ar5": "https://www.schiessl-kaelte.com/clients/de/Wissen%20&%20Technik/K%C3%A4ltemittel/Chemische-Kaeltemittel/R454C-Opteon-XL20/Opteon-xL20-R454C-en.pdf",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-290": {
+    "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?TLow=-30&THigh=50&TInc=10&Digits=5&ID=C74986&Action=Load&Type=SatP&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+    "source_name": "NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems: Propane (C74986), saturation properties - temperature increments",
+    "second_source_url": "https://gas-servei.com/wp-content/uploads/2024/06/Technical-data-sheet-R-290-Gas-Servei-1.pdf",
+    "kind": "pure",
+    "gwp_ar4": 3.3,
+    "gwp_ar5": null,
+    "gwp_epa_aim": 3.3,
+    "safety_class": "A3",
+    "application": "Self-contained commercial refrigeration (display cases, bottle coolers, ice machines), domestic refrigeration, monoblock/air-to-water heat pumps, small AC; charge-limited due to A3 flammability",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 167.83,
+        "dew_kpa_abs": 167.83,
+        "orig": "-30 degC: 167.83 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 244.52,
+        "dew_kpa_abs": 244.52,
+        "orig": "-20 degC: 244.52 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 345.28,
+        "dew_kpa_abs": 345.28,
+        "orig": "-10 degC: 345.28 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 474.46,
+        "dew_kpa_abs": 474.46,
+        "orig": "0 degC: 474.46 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 636.6,
+        "dew_kpa_abs": 636.6,
+        "orig": "10 degC: 636.6 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 836.46,
+        "dew_kpa_abs": 836.46,
+        "orig": "20 degC: 836.46 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1079.0,
+        "dew_kpa_abs": 1079.0,
+        "orig": "30 degC: 1079.0 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1369.4,
+        "dew_kpa_abs": 1369.4,
+        "orig": "40 degC: 1369.4 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 1713.3,
+        "dew_kpa_abs": 1713.3,
+        "orig": "50 degC: 1713.3 kPa (NIST WebBook saturation, Lemmon et al. 2009 EOS)"
+      }
+    ],
+    "refrigerant": "R-290",
+    "second_source_points": {
+      "url": "https://gas-servei.com/wp-content/uploads/2024/06/Technical-data-sheet-R-290-Gas-Servei-1.pdf",
+      "label": "Gas Servei R-290 Technical Data Sheet (bar abs x 100)",
+      "points": [
+        {
+          "t_c": -30,
+          "bubble_kpa_abs": 168.0,
+          "dew_kpa_abs": 168.0
+        },
+        {
+          "t_c": -20,
+          "bubble_kpa_abs": 244.0,
+          "dew_kpa_abs": 244.0
+        },
+        {
+          "t_c": -10,
+          "bubble_kpa_abs": 345.0,
+          "dew_kpa_abs": 345.0
+        },
+        {
+          "t_c": 0,
+          "bubble_kpa_abs": 475.0,
+          "dew_kpa_abs": 475.0
+        },
+        {
+          "t_c": 10,
+          "bubble_kpa_abs": 637.0,
+          "dew_kpa_abs": 637.0
+        },
+        {
+          "t_c": 20,
+          "bubble_kpa_abs": 837.0,
+          "dew_kpa_abs": 837.0
+        },
+        {
+          "t_c": 30,
+          "bubble_kpa_abs": 1079.0,
+          "dew_kpa_abs": 1079.0
+        },
+        {
+          "t_c": 40,
+          "bubble_kpa_abs": 1370.0,
+          "dew_kpa_abs": 1370.0
+        },
+        {
+          "t_c": 50,
+          "bubble_kpa_abs": 1713.0,
+          "dew_kpa_abs": 1713.0
+        }
+      ]
+    },
+    "gwp_sources": {
+      "ar4_ar5": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-407C": {
+    "source_url": "https://www.freon.com/en/-/media/files/freon/freon-407c--thermodynamic-properties-si.pdf",
+    "source_name": "Chemours, Freon 407C Thermodynamic Properties (SI Units), saturation table",
+    "second_source_url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/fluorochemicals/Forane-407C-Thermodynamic-properties-Si.pdf",
+    "kind": "blend",
+    "gwp_ar4": 1774,
+    "gwp_ar5": 1624,
+    "gwp_epa_aim": 1774,
+    "safety_class": "A1",
+    "application": "Residential/commercial air conditioning and heat pumps, non-flooded chillers, some commercial refrigeration; R-22 replacement (glide ~5-7 K)",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 185.5,
+        "dew_kpa_abs": 136.9,
+        "orig": "-30 degC: liquid (bubble) 185.5 kPa abs, vapor (dew) 136.9 kPa abs"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 276.8,
+        "dew_kpa_abs": 211.2,
+        "orig": "-20 degC: liquid (bubble) 276.8 kPa abs, vapor (dew) 211.2 kPa abs"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 399.6,
+        "dew_kpa_abs": 313.9,
+        "orig": "-10 degC: liquid (bubble) 399.6 kPa abs, vapor (dew) 313.9 kPa abs"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 560.3,
+        "dew_kpa_abs": 452.0,
+        "orig": "0 degC: liquid (bubble) 560.3 kPa abs, vapor (dew) 452.0 kPa abs"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 765.8,
+        "dew_kpa_abs": 632.8,
+        "orig": "10 degC: liquid (bubble) 765.8 kPa abs, vapor (dew) 632.8 kPa abs"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 1023.4,
+        "dew_kpa_abs": 864.4,
+        "orig": "20 degC: liquid (bubble) 1023.4 kPa abs, vapor (dew) 864.4 kPa abs"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1340.7,
+        "dew_kpa_abs": 1155.9,
+        "orig": "30 degC: liquid (bubble) 1340.7 kPa abs, vapor (dew) 1155.9 kPa abs"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1725.5,
+        "dew_kpa_abs": 1517.0,
+        "orig": "40 degC: liquid (bubble) 1725.5 kPa abs, vapor (dew) 1517.0 kPa abs"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 2185.9,
+        "dew_kpa_abs": 1959.0,
+        "orig": "50 degC: liquid (bubble) 2185.9 kPa abs, vapor (dew) 1959.0 kPa abs"
+      }
+    ],
+    "refrigerant": "R-407C",
+    "second_source_points": {
+      "url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/products/fluorochemicals/Forane-407C-Thermodynamic-properties-Si.pdf",
+      "label": "Arkema Forane 407C Thermodynamic Properties (Saturation) - SI, REFPROP 9.0",
+      "points": [
+        {
+          "t_c": -30,
+          "bubble_kpa_abs": 187.1,
+          "dew_kpa_abs": 138.7
+        },
+        {
+          "t_c": -20,
+          "bubble_kpa_abs": 279.9,
+          "dew_kpa_abs": 214.7
+        },
+        {
+          "t_c": -10,
+          "bubble_kpa_abs": 404.7,
+          "dew_kpa_abs": 319.8
+        },
+        {
+          "t_c": 0,
+          "bubble_kpa_abs": 567.9,
+          "dew_kpa_abs": 460.7
+        },
+        {
+          "t_c": 10,
+          "bubble_kpa_abs": 776.4,
+          "dew_kpa_abs": 644.9
+        },
+        {
+          "t_c": 20,
+          "bubble_kpa_abs": 1037.6,
+          "dew_kpa_abs": 880.3
+        },
+        {
+          "t_c": 30,
+          "bubble_kpa_abs": 1359.1,
+          "dew_kpa_abs": 1175.9
+        },
+        {
+          "t_c": 40,
+          "bubble_kpa_abs": 1749.0,
+          "dew_kpa_abs": 1541.3
+        },
+        {
+          "t_c": 50,
+          "bubble_kpa_abs": 2216.0,
+          "dew_kpa_abs": 1987.8
+        }
+      ]
+    },
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  },
+  "R-22": {
+    "source_url": "https://webbook.nist.gov/cgi/fluid.cgi?TLow=-30&THigh=50&TInc=10&Digits=5&ID=C75456&Action=Load&Type=SatP&TUnit=C&PUnit=kPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF",
+    "source_name": "NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems: Chlorodifluoromethane (C75456), saturation properties - temperature increments",
+    "second_source_url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/forane-22-thermodynamic-properties-si.pdf",
+    "kind": "pure",
+    "gwp_ar4": 1810,
+    "gwp_ar5": 1760,
+    "gwp_epa_aim": null,
+    "safety_class": "A1",
+    "application": "Legacy residential/commercial AC, heat pumps, chillers, commercial and transport refrigeration (installed base; US production/import for servicing ended 2020 except reclaimed)",
+    "points": [
+      {
+        "t_c": -30,
+        "bubble_kpa_abs": 163.89,
+        "dew_kpa_abs": 163.89,
+        "orig": "-30 degC: 163.89 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": -20,
+        "bubble_kpa_abs": 245.31,
+        "dew_kpa_abs": 245.31,
+        "orig": "-20 degC: 245.31 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": -10,
+        "bubble_kpa_abs": 354.78,
+        "dew_kpa_abs": 354.78,
+        "orig": "-10 degC: 354.78 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 0,
+        "bubble_kpa_abs": 497.98,
+        "dew_kpa_abs": 497.98,
+        "orig": "0 degC: 497.98 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 10,
+        "bubble_kpa_abs": 680.94,
+        "dew_kpa_abs": 680.94,
+        "orig": "10 degC: 680.94 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 20,
+        "bubble_kpa_abs": 910.01,
+        "dew_kpa_abs": 910.01,
+        "orig": "20 degC: 910.01 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 30,
+        "bubble_kpa_abs": 1191.9,
+        "dew_kpa_abs": 1191.9,
+        "orig": "30 degC: 1191.9 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 40,
+        "bubble_kpa_abs": 1533.6,
+        "dew_kpa_abs": 1533.6,
+        "orig": "40 degC: 1533.6 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      },
+      {
+        "t_c": 50,
+        "bubble_kpa_abs": 1942.7,
+        "dew_kpa_abs": 1942.7,
+        "orig": "50 degC: 1942.7 kPa (NIST WebBook saturation, Kamei et al. 1995 EOS)"
+      }
+    ],
+    "refrigerant": "R-22",
+    "second_source_points": {
+      "url": "https://www.arkema.com/files/live/sites/shared_arkema/files/downloads/fluorochemicals/forane-22-thermodynamic-properties-si.pdf",
+      "label": "Arkema Forane 22 Thermodynamic Properties (Saturation) - SI, REFPROP 9.0",
+      "points": [
+        {
+          "t_c": -30,
+          "bubble_kpa_abs": 163.9,
+          "dew_kpa_abs": 163.9
+        },
+        {
+          "t_c": -20,
+          "bubble_kpa_abs": 245.3,
+          "dew_kpa_abs": 245.3
+        },
+        {
+          "t_c": -10,
+          "bubble_kpa_abs": 354.8,
+          "dew_kpa_abs": 354.8
+        },
+        {
+          "t_c": 0,
+          "bubble_kpa_abs": 498.0,
+          "dew_kpa_abs": 498.0
+        },
+        {
+          "t_c": 10,
+          "bubble_kpa_abs": 681.0,
+          "dew_kpa_abs": 681.0
+        },
+        {
+          "t_c": 20,
+          "bubble_kpa_abs": 910.0,
+          "dew_kpa_abs": 910.0
+        },
+        {
+          "t_c": 30,
+          "bubble_kpa_abs": 1191.9,
+          "dew_kpa_abs": 1191.9
+        },
+        {
+          "t_c": 40,
+          "bubble_kpa_abs": 1533.6,
+          "dew_kpa_abs": 1533.6
+        },
+        {
+          "t_c": 50,
+          "bubble_kpa_abs": 1942.7,
+          "dew_kpa_abs": 1942.7
+        }
+      ]
+    },
+    "gwp_sources": {
+      "ar4_ar5": "https://ww2.arb.ca.gov/resources/documents/high-gwp-refrigerants",
+      "epa_aim_tt": "https://www.epa.gov/hfcs/technology-transitions-gwp-reference-table"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # carreir status
 
 Last touched: 2026-05-27.
-current_test_count: 55
+current_test_count: 60
 
 ## Version posture
 
@@ -63,7 +63,7 @@ yet at any of these:
 
 ## What's safe to claim right now
 
-- **55 ERT tests pass** on Zig 0.16 / Linux x86_64. Verified by
+- **60 ERT tests pass** on Zig 0.16 / Linux x86_64. Verified by
   `zig build test --summary all`. The corpus pins values to:
   - ASHRAE 2021 Ch.1 psychrometric reference values (humidity ratio,
     enthalpy, dewpoint, saturation pressure via ASHRAE eq. 6).

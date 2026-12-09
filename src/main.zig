@@ -23,9 +23,9 @@ pub fn main(init: std.process.Init) !void {
     const args = try init.minimal.args.toSlice(arena);
 
     var out_buf: [4096]u8 = undefined;
-    var out_w = std.Io.File.stdout().writer(init.io, &out_buf);
+    var out_w = std.Io.File.stdout().writerStreaming(init.io, &out_buf);
     var err_buf: [1024]u8 = undefined;
-    var err_w = std.Io.File.stderr().writer(init.io, &err_buf);
+    var err_w = std.Io.File.stderr().writerStreaming(init.io, &err_buf);
     const out = &out_w.interface;
     const err = &err_w.interface;
     defer out.flush() catch {};
@@ -70,7 +70,9 @@ fn printUsage(w: *std.Io.Writer) !void {
         \\
         \\  refrigerant <name> T=<celsius>
         \\      Saturation pressure (kPa) for the given temperature.
-        \\      Supported names: R-134a R-410A R-32 R-1234yf R-744
+        \\      Supported names: R-134a R-410A R-32 R-1234yf R-744 R-22 R-290
+        \\      R-404A R-407C R-448A R-449A R-454B R-454C. Zeotropic blends print
+        \\      bubble (liquid) and dew (vapour) lines and the glide.
         \\
         \\  refrigerant <name> P=<kPa>
         \\      Saturation temperature (Celsius) for the given pressure.
@@ -124,7 +126,9 @@ fn runRefrigerant(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]co
     const fluid = refrigerant.byName(name) orelse {
         try err.writeAll("unknown refrigerant: ");
         try err.writeAll(name);
-        try err.writeAll("\nsupported: R-134a R-410A R-32 R-1234yf R-744\n");
+        try err.writeAll("\nsupported:");
+        for (refrigerant.names) |n| try err.print(" {s}", .{n});
+        try err.writeAll("\n");
         die(err, 2);
     };
 
@@ -132,11 +136,23 @@ fn runRefrigerant(out: *std.Io.Writer, err: *std.Io.Writer, args: []const [:0]co
     if (std.mem.startsWith(u8, spec, "T=")) {
         const t = try std.fmt.parseFloat(f64, spec[2..]);
         const p = try refrigerant.saturationPressureKPa(fluid, t);
-        try out.print("{s} T={d:.3} C  =>  P_sat = {d:.3} kPa\n", .{ name, t, p });
+        if (refrigerant.isZeotropic(fluid)) {
+            const pb = try refrigerant.pressureKPa(fluid, .bubble, t);
+            try out.print("{s} T={d:.3} C  =>  P_sat = {d:.3} kPa (dew line)\n", .{ name, t, p });
+            try out.print("  P_bubble = {d:.3} kPa\n  P_dew    = {d:.3} kPa\n", .{ pb, p });
+        } else {
+            try out.print("{s} T={d:.3} C  =>  P_sat = {d:.3} kPa\n", .{ name, t, p });
+        }
     } else if (std.mem.startsWith(u8, spec, "P=")) {
         const p = try std.fmt.parseFloat(f64, spec[2..]);
         const t = try refrigerant.saturationTemperatureCelsius(fluid, p);
-        try out.print("{s} P={d:.3} kPa  =>  T_sat = {d:.3} C\n", .{ name, p, t });
+        if (refrigerant.isZeotropic(fluid)) {
+            const tb = try refrigerant.temperatureCelsius(fluid, .bubble, p);
+            try out.print("{s} P={d:.3} kPa  =>  T_sat = {d:.3} C (dew line)\n", .{ name, p, t });
+            try out.print("  T_bubble = {d:.3} C\n  T_dew    = {d:.3} C\n  glide    = {d:.3} K\n", .{ tb, t, t - tb });
+        } else {
+            try out.print("{s} P={d:.3} kPa  =>  T_sat = {d:.3} C\n", .{ name, p, t });
+        }
     } else {
         try printUsage(err);
         die(err, 2);

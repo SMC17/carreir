@@ -25,6 +25,7 @@
 
 const std = @import("std");
 const math = std.math;
+pub const blends = @import("blends.zig");
 
 pub const RefError = error{
     OutOfRange,
@@ -37,7 +38,19 @@ pub const Refrigerant = enum {
     r32,
     r1234yf,
     r744, // CO2
+    // Added from producer SI tables / NIST WebBook (see blends.zig, tools/refrigerant_sources.json).
+    r22,
+    r290, // propane
+    r404a,
+    r407c,
+    r448a,
+    r449a,
+    r454b,
+    r454c,
 };
+
+/// Canonical names, in enum order, for CLI help and error messages.
+pub const names = [_][]const u8{ "R-134a", "R-410A", "R-32", "R-1234yf", "R-744", "R-22", "R-290", "R-404A", "R-407C", "R-448A", "R-449A", "R-454B", "R-454C" };
 
 pub fn byName(name: []const u8) ?Refrigerant {
     // Accept common spellings.
@@ -48,6 +61,11 @@ pub fn byName(name: []const u8) ?Refrigerant {
     if (Eq(u8, name, "R-1234yf") or Eq(u8, name, "R1234yf") or Eq(u8, name, "r1234yf")) return .r1234yf;
     if (Eq(u8, name, "R-744") or Eq(u8, name, "R744") or Eq(u8, name, "r744") or
         Eq(u8, name, "CO2") or Eq(u8, name, "co2")) return .r744;
+    if (Eq(u8, name, "R-290") or Eq(u8, name, "R290") or Eq(u8, name, "r290") or Eq(u8, name, "propane")) return .r290;
+    // Remaining names: canonical "R-xxx" or the same without the dash, any case of the suffix letter.
+    inline for (.{ .{ "R-22", Refrigerant.r22 }, .{ "R-404A", Refrigerant.r404a }, .{ "R-407C", Refrigerant.r407c }, .{ "R-448A", Refrigerant.r448a }, .{ "R-449A", Refrigerant.r449a }, .{ "R-454B", Refrigerant.r454b }, .{ "R-454C", Refrigerant.r454c } }) |e| {
+        if (std.ascii.eqlIgnoreCase(name, e[0]) or std.ascii.eqlIgnoreCase(name, e[0][0..1] ++ e[0][2..])) return e[1];
+    }
     return null;
 }
 
@@ -159,19 +177,106 @@ pub const r744_table = [_]SatPoint{
     .{ .t_c = 25.0, .p_kpa = 6433.7 },
 };
 
+fn line(comptime g: []const blends.GlidePoint, comptime dew: bool) [g.len]SatPoint {
+    var out: [g.len]SatPoint = undefined;
+    for (g, 0..) |pt, i| out[i] = .{ .t_c = pt.t_c, .p_kpa = if (dew) pt.dew_kpa else pt.bubble_kpa };
+    return out;
+}
+
+const r22_dew = line(&blends.r22_glide, true);
+const r290_dew = line(&blends.r290_glide, true);
+const r404a_dew = line(&blends.r404a_glide, true);
+const r407c_dew = line(&blends.r407c_glide, true);
+const r448a_dew = line(&blends.r448a_glide, true);
+const r449a_dew = line(&blends.r449a_glide, true);
+const r454b_dew = line(&blends.r454b_glide, true);
+const r454c_dew = line(&blends.r454c_glide, true);
+const r22_bub = line(&blends.r22_glide, false);
+const r290_bub = line(&blends.r290_glide, false);
+const r404a_bub = line(&blends.r404a_glide, false);
+const r407c_bub = line(&blends.r407c_glide, false);
+const r448a_bub = line(&blends.r448a_glide, false);
+const r449a_bub = line(&blends.r449a_glide, false);
+const r454b_bub = line(&blends.r454b_glide, false);
+const r454c_bub = line(&blends.r454c_glide, false);
+
+/// Saturated liquid (bubble) or saturated vapour (dew). For pure fluids and the
+/// near-azeotropic R-410A table the two lines are the same table.
+pub const Line = enum { bubble, dew };
+
+/// The single-valued table. For zeotropic blends this is the DEW line, which is
+/// what suction superheat is measured against; use `lineTable(.bubble)` for
+/// subcooling.
 pub fn tableFor(r: Refrigerant) []const SatPoint {
+    return lineTable(r, .dew);
+}
+
+pub fn lineTable(r: Refrigerant, which: Line) []const SatPoint {
+    const dew = which == .dew;
     return switch (r) {
         .r134a => &r134a_table,
         .r410a => &r410a_table,
         .r32 => &r32_table,
         .r1234yf => &r1234yf_table,
         .r744 => &r744_table,
+        .r22 => if (dew) &r22_dew else &r22_bub,
+        .r290 => if (dew) &r290_dew else &r290_bub,
+        .r404a => if (dew) &r404a_dew else &r404a_bub,
+        .r407c => if (dew) &r407c_dew else &r407c_bub,
+        .r448a => if (dew) &r448a_dew else &r448a_bub,
+        .r449a => if (dew) &r449a_dew else &r449a_bub,
+        .r454b => if (dew) &r454b_dew else &r454b_bub,
+        .r454c => if (dew) &r454c_dew else &r454c_bub,
     };
 }
 
-// Piecewise-linear lookup: saturation pressure (kPa) at temperature t_c.
+pub fn meta(r: Refrigerant) ?blends.Meta {
+    return switch (r) {
+        .r22 => blends.r22_meta,
+        .r290 => blends.r290_meta,
+        .r404a => blends.r404a_meta,
+        .r407c => blends.r407c_meta,
+        .r448a => blends.r448a_meta,
+        .r449a => blends.r449a_meta,
+        .r454b => blends.r454b_meta,
+        .r454c => blends.r454c_meta,
+        else => null,
+    };
+}
+
+/// True when the bubble and dew lines differ (temperature glide).
+pub fn isZeotropic(r: Refrigerant) bool {
+    return lineTable(r, .bubble).ptr != lineTable(r, .dew).ptr and
+        lineTable(r, .bubble)[0].p_kpa != lineTable(r, .dew)[0].p_kpa;
+}
+
+pub fn pressureKPa(r: Refrigerant, which: Line, t_c: f64) RefError!f64 {
+    return interpP(lineTable(r, which), t_c);
+}
+
+pub fn temperatureCelsius(r: Refrigerant, which: Line, p_kpa: f64) RefError!f64 {
+    return interpT(lineTable(r, which), p_kpa);
+}
+
+/// Temperature glide at pressure p: T_dew(p) - T_bubble(p), kelvin. Zero for pure fluids.
+pub fn glideK(r: Refrigerant, p_kpa: f64) RefError!f64 {
+    return (try temperatureCelsius(r, .dew, p_kpa)) - (try temperatureCelsius(r, .bubble, p_kpa));
+}
+
+// Piecewise-linear lookup: saturation pressure (kPa) at temperature t_c (dew line for blends).
 pub fn saturationPressureKPa(r: Refrigerant, t_c: f64) RefError!f64 {
-    const tab = tableFor(r);
+    return interpP(tableFor(r), t_c);
+}
+
+// Inverse lookup: saturation temperature (Celsius) at pressure p_kpa (dew line for blends).
+// WHY non-obvious: tables are monotonic in pressure (saturation curve has
+// strictly positive dp/dT), so linear search + interpolation on pressure
+// is well-defined.
+pub fn saturationTemperatureCelsius(r: Refrigerant, p_kpa: f64) RefError!f64 {
+    return interpT(tableFor(r), p_kpa);
+}
+
+fn interpP(tab: []const SatPoint, t_c: f64) RefError!f64 {
     if (t_c < tab[0].t_c or t_c > tab[tab.len - 1].t_c) return RefError.OutOfRange;
     var i: usize = 0;
     while (i + 1 < tab.len) : (i += 1) {
@@ -185,12 +290,7 @@ pub fn saturationPressureKPa(r: Refrigerant, t_c: f64) RefError!f64 {
     return RefError.OutOfRange;
 }
 
-// Inverse lookup: saturation temperature (Celsius) at pressure p_kpa.
-// WHY non-obvious: tables are monotonic in pressure (saturation curve has
-// strictly positive dp/dT), so linear search + interpolation on pressure
-// is well-defined.
-pub fn saturationTemperatureCelsius(r: Refrigerant, p_kpa: f64) RefError!f64 {
-    const tab = tableFor(r);
+fn interpT(tab: []const SatPoint, p_kpa: f64) RefError!f64 {
     if (p_kpa < tab[0].p_kpa or p_kpa > tab[tab.len - 1].p_kpa) return RefError.OutOfRange;
     var i: usize = 0;
     while (i + 1 < tab.len) : (i += 1) {

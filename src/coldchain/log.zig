@@ -16,9 +16,12 @@
 //   ----------------------------------
 //                            88 bytes
 //
-// The HMAC over each entry is HMAC-SHA256(key, prior_hmac || payload).
-// The first entry uses an all-zero prior_hmac, so the full chain is
-// replay-verifiable from any sealed key.
+// The HMAC over each entry is HMAC-SHA256(key, entry[0..56]): every byte
+// except the trailing hmac field. Those 56 bytes include prior_hmac (bytes
+// 24..56), so prior_hmac is signed exactly once; it is NOT prepended a
+// second time. The first entry uses an all-zero prior_hmac, so the full chain
+// is replay-verifiable from any sealed key. The test "golden vector" below pins
+// one entry's bytes so independent implementations can check themselves.
 //
 // Threat model:
 //   - Adversary may modify any byte of a stored log file.
@@ -224,6 +227,24 @@ test "single-entry append + verify" {
     const bytes = std.mem.asBytes(&entry);
     const verified = try verifyChain(key, bytes);
     try testing.expectEqual(@as(usize, 1), verified);
+}
+
+test "golden vector: one entry matches an independent HMAC-SHA256 implementation" {
+    // Python reference: hmac.new(b"secret-reefer-key", struct.pack("<QffhhhH32s",
+    //   1700000000000000, -18.0, 0.85, 12, -3, 1004, 0, bytes(32)), hashlib.sha256).hexdigest()
+    const sample = Sample{
+        .timestamp_us = 1_700_000_000_000_000,
+        .temperature_c = -18.0,
+        .humidity = 0.85,
+        .accel_x_mg = 12,
+        .accel_y_mg = -3,
+        .accel_z_mg = 1004,
+    };
+    const zero: [HMAC_SIZE]u8 = .{0} ** HMAC_SIZE;
+    const entry = appendOne("secret-reefer-key", zero, sample);
+    var want: [HMAC_SIZE]u8 = undefined;
+    _ = try std.fmt.hexToBytes(&want, "22053bd4a65a399e09599dd0180773fa2f5037ee2397afca523adf6fab6b2115");
+    try testing.expectEqualSlices(u8, &want, &entry.hmac);
 }
 
 test "100-entry chain: append, replay, verify" {
